@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-desktop="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow – VylarisDB Studio</title>
+<script>
+  window.VYL = {"appName":"VylarisDB Studio","extension":"vylarisdb","wfExtension":"vylarisworkflow","version":"1.5.0"};
+  try { document.documentElement.dataset.theme = localStorage.getItem('vyl.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%238b5cf6%27/%3E%3Cpath d=%27M8 9h6v6H8zM18 17h6v6h-6zM14 12h4v8h-4z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/vendor/boxicons/css/boxicons.min.css">
+<script src="../assets/vendor/tailwind/browser.js"></script>
+<link rel="stylesheet" href="../assets/css/app.css?v=1794948898">
+<link rel="stylesheet" href="assets/css/wf.css?v=1794956692">
+<script src="../assets/js/desktop.js"></script>
+</head>
+<body class="wf">
+<div id="boot" class="boot"><div class="boot-card"><span class="auth-logo"><i class="bx bx-git-merge"></i></span><p>Lade Workflow …</p></div></div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo wf-logo"><i class="bx bx-git-merge"></i></span>
+      <span class="brand-name">Workflow</span>
+    </div>
+
+    <button class="dbpick" title="Projekte verwalten">
+      <i class="bx bx-folder"></i><span id="pjName">Projekt</span><i class="bx bx-chevron-down"></i>
+    </button>
+    <button class="icon-btn small" id="btnRename" title="Projekt umbenennen"><i class="bx bx-edit-alt"></i></button>
+
+    <nav class="tabs" id="stages">
+      <span class="tab-pill" id="tabPill"></span>
+      <button data-stage="task" class="active"><span class="n">1</span><i class="bx bx-detail"></i><span class="lbl">Aufgabe</span></button>
+      <button data-stage="concept"><span class="n">2</span><i class="bx bx-shape-square"></i><span class="lbl">Konzeptionell</span></button>
+      <button data-stage="logical"><span class="n">3</span><i class="bx bx-table"></i><span class="lbl">Logisch</span></button>
+      <button data-stage="physical"><span class="n">4</span><i class="bx bx-data"></i><span class="lbl">Physisch</span></button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="save-state" id="saveState"><i class="bx bx-check"></i>Bereit</span>
+      <span class="sep"></span>
+      <button class="btn small" id="btnTplWf" title="Vorlagen öffnen"><i class="bx bx-layout"></i><span class="lbl">Vorlagen</span></button>
+      <button class="btn small" id="btnWfExport" title="Projekt als Datei sichern"><i class="bx bx-export"></i><span class="lbl">Sichern</span></button>
+      <a class="btn small" href="../index.html" title="Zum Editor"><i class="bx bx-edit"></i><span class="lbl">Editor</span></a>
+      <button class="icon-btn" id="btnExplain" title="Erklärungs-Modus" aria-pressed="false"><i class="bx bx-bulb"></i></button>
+      <button class="icon-btn" id="btnTheme" title="Design wechseln"><i class="bx bx-moon"></i></button>
+    </div>
+  </header>
+
+  <div class="wf-body">
+    <main class="main" id="wfMain"></main>
+    <aside class="inspector" id="wfSide"></aside>
+  </div>
+</div>
+
+<div id="mobileNotice" class="mobile-notice" role="alertdialog" aria-labelledby="mnTitle" hidden><div class="mn-card"><span class="mn-ic"><i class="bx bx-desktop"></i></span><h2 id="mnTitle">Nur für Desktop-Geräte</h2><p>Diese Seite ist nicht für Smartphones und kleine Bildschirme gedacht und funktioniert nur auf Desktop-Geräten (Computer oder Notebook mit Maus und grossem Bildschirm).</p><p class="mn-sub">Öffne die Seite bitte auf einem Computer.</p><button type="button" class="mn-skip" id="mnSkip">Trotzdem fortfahren</button></div></div><div id="overlay" class="overlay" hidden></div>
+<div id="toasts" class="toasts"></div>
+<input type="file" id="fileInput" accept=".vylarisworkflow,.vylarisworkflow,.vylariswf,.vylarisdb,.json" hidden>
+
+<script src="../assets/js/mobile.js?v=1794925145"></script>
+<script src="../assets/vendor/motion/motion.js?v=1794910528"></script>
+<script src="../assets/vendor/sqljs/sql-wasm.js?v=1794910528"></script>
+<script type="module" src="assets/js/wf.js?v=1794956692"></script>
+</body>
+</html>

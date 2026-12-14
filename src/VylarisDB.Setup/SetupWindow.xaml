@@ -1,0 +1,191 @@
+<Window x:Class="VylarisDB.Setup.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VylarisDB Studio Setup" Width="900" Height="600"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" FontFamily="Segoe UI">
+    <Border Margin="18" CornerRadius="22" Background="White" BorderBrush="#E3E5F2" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="40" ShadowDepth="10" Direction="270" Opacity="0.28" Color="#1B1F3B"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="268"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Linke Markenspalte -->
+            <Border Grid.Column="0" Background="{StaticResource BrandBrush}" CornerRadius="21,0,0,21" MouseLeftButtonDown="Drag">
+                <Grid Margin="30,34,26,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0">
+                        <Border Width="68" Height="68" CornerRadius="20" Background="#38FFFFFF" HorizontalAlignment="Left">
+                            <Viewbox Width="38" Height="38">
+                                <Canvas Width="32" Height="32">
+                                    <Path Stroke="White" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                          Data="M8,11 C8,9 11.6,7.5 16,7.5 S24,9 24,11 S20.4,14.5 16,14.5 S8,13 8,11 Z M8,16 C8,18 11.6,19.5 16,19.5 S24,18 24,16 M8,11 V21 C8,23 11.6,24.5 16,24.5 S24,23 24,21 V11"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Text="VylarisDB Studio" Foreground="White" FontSize="24" FontWeight="Bold" Margin="0,20,0,0"/>
+                        <TextBlock x:Name="VersionText" Foreground="#E3E3FF" FontSize="13" Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="StepsHost" Grid.Row="1" VerticalAlignment="Center" Margin="0,10,0,0"/>
+
+                    <TextBlock Grid.Row="2" Text="VylarisGroup" Foreground="#C9C9FF" FontSize="12"/>
+                </Grid>
+            </Border>
+
+            <!-- Rechte Seite -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="Drag">
+                    <Button x:Name="BtnClose" Style="{StaticResource CloseButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" Click="Close_Click"/>
+                </Grid>
+
+                <Grid x:Name="Pages" Grid.Row="1" Margin="40,0,40,0" ClipToBounds="True">
+
+                    <!-- 0 Willkommen -->
+                    <StackPanel x:Name="Page0">
+                        <TextBlock Text="Willkommen" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14.5" LineHeight="22" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}"
+                                   Text="Mit VylarisDB Studio zeichnest du Datenbanken in Martin-Notation, bearbeitest Daten und probierst SQL aus. Alles läuft auf deinem Computer, auch ohne Internet."/>
+
+                        <StackPanel Margin="0,22,0,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="#ECECFE">
+                                    <Path Data="M0,4 L3.6,7.6 L9.5,0" Stroke="{StaticResource AccentBrush}" StrokeThickness="2" Width="9.5" Height="7.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="Editor mit Diagramm, Daten und SQL-Helfer" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="#ECECFE">
+                                    <Path Data="M0,4 L3.6,7.6 L9.5,0" Stroke="{StaticResource AccentBrush}" StrokeThickness="2" Width="9.5" Height="7.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="Workflow von der Aufgabe bis zum physischen Modell" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="26" Height="26" CornerRadius="13" Background="#ECECFE">
+                                    <Path Data="M0,4 L3.6,7.6 L9.5,0" Stroke="{StaticResource AccentBrush}" StrokeThickness="2" Width="9.5" Height="7.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <TextBlock Text="Dateien .vylarisdb und .vylarisworkflow mit Doppelklick öffnen" Margin="14,0,0,0" VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border x:Name="InfoUpdate" Visibility="Collapsed" Margin="0,14,0,0" Padding="16,12" CornerRadius="12" Background="#EAF6EE">
+                            <TextBlock x:Name="InfoUpdateText" TextWrapping="Wrap" FontSize="13" Foreground="#166534"/>
+                        </Border>
+                        <Border x:Name="InfoRuntime" Visibility="Collapsed" Margin="0,10,0,0" Padding="16,12" CornerRadius="12" Background="#FFF6E5">
+                            <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="#92400E"
+                                       Text="Auf diesem Computer fehlt die Microsoft-Edge-WebView2-Runtime. Das Setup lädt sie bei der Installation automatisch nach (Internet nötig)."/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 1 Ort -->
+                    <StackPanel x:Name="Page1" Visibility="Collapsed">
+                        <TextBlock Text="Installationsort" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14.5" LineHeight="22" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}"
+                                   Text="Wähle den Ordner, in dem VylarisDB Studio installiert wird."/>
+                        <Grid Margin="0,24,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtDir" Style="{StaticResource FancyTextBox}" TextChanged="TxtDir_TextChanged"/>
+                            <Button Grid.Column="1" Content="Durchsuchen …" Style="{StaticResource GhostButton}" Margin="10,0,0,0" Click="Browse_Click"/>
+                        </Grid>
+                        <TextBlock x:Name="DirError" Foreground="{StaticResource DangerBrush}" FontSize="12.5" Margin="2,8,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+                        <Border Margin="0,22,0,0" Padding="16,14" CornerRadius="12" Background="#F5F6FB">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="Benötigter Speicherplatz" FontSize="13" Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="NeedText" HorizontalAlignment="Right" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0">
+                                    <TextBlock Text="Verfügbar auf dem Laufwerk" FontSize="13" Foreground="{StaticResource MutedBrush}"/>
+                                    <TextBlock x:Name="FreeText" HorizontalAlignment="Right" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock TextWrapping="Wrap" FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="2,16,0,0" LineHeight="19"
+                                   Text="Die Installation gilt nur für dein Benutzerkonto. Administratorrechte sind nicht nötig."/>
+                    </StackPanel>
+
+                    <!-- 2 Optionen -->
+                    <StackPanel x:Name="Page2" Visibility="Collapsed">
+                        <TextBlock Text="Optionen" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14.5" LineHeight="22" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}"
+                                   Text="Was soll das Setup zusätzlich einrichten?"/>
+                        <StackPanel Margin="0,26,0,0">
+                            <CheckBox x:Name="ChkStart" Style="{StaticResource FancyCheck}" IsChecked="True" Margin="0,0,0,18">
+                                <StackPanel>
+                                    <TextBlock Text="Eintrag im Startmenü" FontWeight="SemiBold"/>
+                                    <TextBlock Text="VylarisDB Studio ist über die Windows-Suche schnell gefunden." FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+                            <CheckBox x:Name="ChkDesk" Style="{StaticResource FancyCheck}" IsChecked="True" Margin="0,0,0,18">
+                                <StackPanel>
+                                    <TextBlock Text="Verknüpfung auf dem Desktop" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Ein Doppelklick startet das Programm." FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+                            <CheckBox x:Name="ChkTypes" Style="{StaticResource FancyCheck}" IsChecked="True">
+                                <StackPanel>
+                                    <TextBlock Text="Dateitypen verknüpfen" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Dateien .vylarisdb und .vylarisworkflow öffnen sich mit Doppelklick." FontSize="12.5" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 3 Installation -->
+                    <StackPanel x:Name="Page3" Visibility="Collapsed" VerticalAlignment="Center">
+                        <TextBlock Text="Installation läuft" FontSize="30" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock x:Name="PercentText" Text="0 %" FontSize="48" FontWeight="Bold" Margin="0,22,0,0" Foreground="{StaticResource AccentBrush}"/>
+                        <ProgressBar x:Name="Bar" Style="{StaticResource FancyProgress}" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="StatusText" Text="Wird vorbereitet …" FontSize="13.5" Margin="0,14,0,0" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <!-- 4 Fertig -->
+                    <StackPanel x:Name="Page4" Visibility="Collapsed" VerticalAlignment="Center">
+                        <Grid HorizontalAlignment="Left">
+                            <Border x:Name="ResultCircle" Width="84" Height="84" CornerRadius="42" Background="#E8F7EE" RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <ScaleTransform x:Name="ResultScale" ScaleX="1" ScaleY="1"/>
+                                </Border.RenderTransform>
+                                <Grid>
+                                    <Path x:Name="ResultOk" Data="M0,9 L9,18 L25,0" Stroke="{StaticResource OkBrush}" StrokeThickness="4.2" Width="25" Height="18"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Path x:Name="ResultErr" Data="M0,0 L18,18 M18,0 L0,18" Stroke="{StaticResource DangerBrush}" StrokeThickness="4.2" Width="18" Height="18"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="ResultTitle" Text="Fertig installiert" FontSize="30" FontWeight="Bold" Margin="0,22,0,0" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="14.5" LineHeight="22" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}"/>
+                        <CheckBox x:Name="ChkLaunch" Style="{StaticResource FancyCheck}" IsChecked="True" Margin="0,26,0,0" Content="VylarisDB Studio jetzt starten"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Knopfleiste -->
+                <Grid x:Name="Buttons" Grid.Row="2" Margin="40,10,40,30">
+                    <Button x:Name="BtnBack" Content="Zurück" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Click="Back_Click"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="BtnCancel" Content="Abbrechen" Style="{StaticResource GhostButton}" Click="Close_Click"/>
+                        <Button x:Name="BtnNext" Content="Weiter" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" MinWidth="130" Click="Next_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

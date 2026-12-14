@@ -1,0 +1,9 @@
+Eigene Vorlagen
+===============
+
+Lege hier Dateien mit der Endung .vylarisdb (Datenbank) oder .vylarisworkflow (Workflow-Projekt) ab.
+Sie erscheinen danach im Editor und im Workflow unter «Vorlagen».
+
+Dieser Ordner wird bei Updates überschrieben. Eigene Vorlagen speicherst du besser unter
+%AppData%\VylarisDB Studio\Vorlagen
+(ohne Rückfrage erscheinen dort abgelegte Dateien ebenfalls in der Vorlagenliste).

@@ -1,0 +1,22 @@
+# Baut den Windows-Installer auf GitHub (kein lokales .NET nötig).
+# Starten: Reiter «Actions» → «Windows-Installer bauen» → «Run workflow». Das Ergebnis liegt danach als Artefakt vor.
+name: Windows-Installer bauen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Installer bauen
+        shell: pwsh
+        run: ./build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VylarisDB-Studio-Setup
+          path: dist/*.exe

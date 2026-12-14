@@ -1,0 +1,77 @@
+# Veröffentlicht eine Version: baut den Installer, legt ein GitHub-Release an und erzeugt die winget-Manifeste.
+# Auslösen:  git tag v1.5.0 && git push origin v1.5.0     (oder «Run workflow» mit Versionsnummer)
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versionsnummer, z. B. 1.5.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Version bestimmen
+        id: v
+        shell: pwsh
+        run: |
+          $v = '${{ github.event.inputs.version }}'
+          if (-not $v) { $v = '${{ github.ref_name }}' }
+          $v = $v.TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Ungültige Version: $v" }
+          "version=$v" | Out-File -Append $env:GITHUB_OUTPUT
+          # Die im Programm und in «Apps & Features» angezeigte Version muss zur winget-Version passen.
+          $f = 'src/Shared/AppInfo.cs'
+          (Get-Content $f -Raw) -replace '(Version\s*=\s*")[^"]+(")', "`${1}$v`${2}" | Set-Content $f -NoNewline -Encoding utf8
+
+      - name: Installer bauen
+        shell: pwsh
+        run: ./build.ps1 -Version ${{ steps.v.outputs.version }}
+
+      - name: Prüfsumme und winget-Manifeste
+        id: m
+        shell: pwsh
+        run: |
+          $v    = '${{ steps.v.outputs.version }}'
+          $exe  = "dist/VylarisDB-Studio-Setup-$v.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash
+          $url  = "https://github.com/${{ github.repository }}/releases/download/v$v/VylarisDB-Studio-Setup-$v.exe"
+          "$hash  VylarisDB-Studio-Setup-$v.exe" | Out-File "dist/SHA256SUMS.txt" -Encoding ascii
+          ./winget/New-Manifest.ps1 -Version $v -Url $url -Sha256 $hash -Out winget/out
+          Compress-Archive -Path winget/out/manifests -DestinationPath "dist/winget-manifests-$v.zip" -Force
+          "url=$url" | Out-File -Append $env:GITHUB_OUTPUT
+
+      - name: Release anlegen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = '${{ steps.v.outputs.version }}'
+          gh release create "v$v" "dist/VylarisDB-Studio-Setup-$v.exe" "dist/SHA256SUMS.txt" "dist/winget-manifests-$v.zip" `
+            --repo ${{ github.repository }} --title "VylarisDB Studio $v" `
+            --notes "Installation: ``winget install Vylaris.VylarisDBStudio`` oder die Setup-Datei herunterladen."
+
+      # Optional: reicht die neue Version automatisch bei winget ein.
+      # Voraussetzungen: Das Paket existiert schon in winget-pkgs (erste Einreichung von Hand, siehe README),
+      # Repository-Variable WINGET_AUTOSUBMIT = true und Secret WINGET_TOKEN (klassischer GitHub-Token, Scope public_repo).
+      - name: Bei winget einreichen
+        if: ${{ vars.WINGET_AUTOSUBMIT == 'true' }}
+        shell: pwsh
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          ./wingetcreate.exe update Vylaris.VylarisDBStudio --version '${{ steps.v.outputs.version }}' --urls '${{ steps.m.outputs.url }}' --submit --token $env:WINGET_TOKEN
