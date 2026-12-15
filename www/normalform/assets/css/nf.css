@@ -124,3 +124,16 @@
 .nf-aside-f { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-2); display: flex; align-items: center; gap: 6px; }
 @media (max-width: 1500px) { .nf .top-actions .btn.small .lbl { display: none; } .nf .top-actions .btn.small { padding-inline: 9px; } }
 @media (max-width: 1240px) { .nf .brand-name { display: none; } .nf .tabs button .lbl { display: none; } .nf-body { grid-template-columns: minmax(0, 1fr); } .nf-side { display: none; } .nf-dep-r { grid-template-columns: 1fr; } }
+
+/* Eigene Datei: Dialog */
+.nf-modal-bg { position: fixed; inset: 0; z-index: 80; background: rgba(10,14,25,.5); display: grid; place-items: center; padding: 18px; }
+.nf-modal { width: min(820px, 100%); max-height: calc(100vh - 36px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+.nf-modal-h { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.nf-modal-h .grow { flex: 1; }
+.nf-modal-b { padding: 16px; overflow: auto; }
+.nf-modal-f { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.nf-fd { display: grid; gap: 8px; }
+.nf-fdg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nf-fdg > span { display: flex; gap: 6px; flex-wrap: wrap; }
+.nf-opt.s { padding: 4px 10px; }
+.nf-modal select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; max-width: 100%; }

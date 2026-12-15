@@ -158,6 +158,8 @@
           [2001, '02.12.2026', 'K1', 'Anna Keller', 9100, 'Herisau', L('P1', 'P2'), L('Maus', 'Tastatur'), L('25.00', '59.00'), L(2, 1)],
           [2002, '03.12.2026', 'K2', 'Beat Egger', 9410, 'Heiden', L('P1'), L('Maus'), L('25.00'), L(1)],
           [2003, '04.12.2026', 'K3', 'Carla Rutz', 9100, 'Herisau', L('P3', 'P2', 'P1'), L('Monitor', 'Tastatur', 'Maus'), L('189.00', '59.00', '25.00'), L(2, 1, 1)],
+          [2004, '07.12.2026', 'K1', 'Anna Keller', 9100, 'Herisau', L('P3', 'P1'), L('Monitor', 'Maus'), L('189.00', '25.00'), L(1, 3)],
+          [2005, '08.12.2026', 'K2', 'Beat Egger', 9410, 'Heiden', L('P2'), L('Tastatur'), L('59.00'), L(1)],
         ],
       },
       nf1: { bad: ['ProduktNr', 'Produkt', 'Preis', 'Anzahl'], fix: 'rows' },
@@ -169,6 +171,9 @@
         [2003, '04.12.2026', 'K3', 'Carla Rutz', 9100, 'Herisau', 1, 'P3', 'Monitor', '189.00', 2],
         [2003, '04.12.2026', 'K3', 'Carla Rutz', 9100, 'Herisau', 2, 'P2', 'Tastatur', '59.00', 1],
         [2003, '04.12.2026', 'K3', 'Carla Rutz', 9100, 'Herisau', 3, 'P1', 'Maus', '25.00', 1],
+        [2004, '07.12.2026', 'K1', 'Anna Keller', 9100, 'Herisau', 1, 'P3', 'Monitor', '189.00', 1],
+        [2004, '07.12.2026', 'K1', 'Anna Keller', 9100, 'Herisau', 2, 'P1', 'Maus', '25.00', 3],
+        [2005, '08.12.2026', 'K2', 'Beat Egger', 9410, 'Heiden', 1, 'P2', 'Tastatur', '59.00', 1],
       ],
       key: ['rnr', 'pos'],
       fds: [
