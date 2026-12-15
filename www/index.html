@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VylarisDB Studio</title>
 <script>
-  window.VYL = {"appName":"VylarisDB Studio","extension":"vylarisdb","wfExtension":"vylarisworkflow","version":"1.5.0"};
+  window.VYL = {"appName":"VylarisDB Studio","extension":"vylarisdb","wfExtension":"vylarisworkflow","version":"1.6.0"};
   try { document.documentElement.dataset.theme = localStorage.getItem('vyl.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%235b5bf0%27/%3E%3Cpath d=%27M8 11c0-2 3.6-3.5 8-3.5s8 1.5 8 3.5-3.6 3.5-8 3.5S8 13 8 11zm0 5c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5M8 11v10c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V11%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
@@ -42,6 +42,7 @@
       <button class="icon-btn" id="btnRedo" title="Wiederholen (Strg+Y)"><i class="bx bx-redo"></i></button>
       <span class="sep"></span>
       <a class="btn small" href="workflow/index.html" title="Workflow: von der Aufgabe zum SQLite-Modell"><i class="bx bx-git-merge"></i><span class="lbl">Workflow</span></a>
+      <a class="btn small" href="normalform/index.html" title="Normalformen üben: NF1, NF2 und NF3"><i class="bx bx-layer"></i><span class="lbl">Normalformen</span></a>
       <button class="btn small" id="btnImport" title="Datenbank aus Datei importieren"><i class="bx bx-import"></i><span class="lbl">Importieren</span></button>
       <div class="menu-wrap">
         <button class="btn small primary" id="btnExport" title="Exportieren"><i class="bx bx-export"></i><span class="lbl">Exportieren</span><i class="bx bx-chevron-down"></i></button>

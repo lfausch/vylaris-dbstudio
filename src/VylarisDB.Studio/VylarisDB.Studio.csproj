@@ -10,7 +10,7 @@
     <RootNamespace>VylarisDB.Studio</RootNamespace>
     <ApplicationIcon>..\Shared\Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.5.0</Version>
+    <Version>1.6.0</Version>
     <AssemblyTitle>VylarisDB Studio</AssemblyTitle>
     <Product>VylarisDB Studio</Product>
     <Company>VylarisGroup</Company>

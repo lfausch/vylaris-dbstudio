@@ -4,7 +4,7 @@ namespace VylarisDB.Shared;
 internal static class AppInfo
 {
     public const string Name = "VylarisDB Studio";
-    public const string Version = "1.5.0";
+    public const string Version = "1.6.0";
     public const string Publisher = "VylarisGroup";
     public const string ExeName = "VylarisDBStudio.exe";
     public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\VylarisDBStudio";

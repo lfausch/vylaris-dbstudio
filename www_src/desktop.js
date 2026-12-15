@@ -36,7 +36,7 @@
   });
   // «ready» erst senden, wenn die Oberfläche gestartet ist (Ladebildschirm weg), damit eine geöffnete Datei sicher ankommt.
   function announce() {
-    var page = location.pathname.indexOf('/workflow/') === 0 ? 'workflow' : 'editor';
+    var page = location.pathname.indexOf('/workflow/') === 0 ? 'workflow' : location.pathname.indexOf('/normalform/') === 0 ? 'normalform' : 'editor';
     var tries = 0;
     (function wait() {
       var app = document.getElementById('app');

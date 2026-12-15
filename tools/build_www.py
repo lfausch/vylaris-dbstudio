@@ -23,14 +23,16 @@ time.sleep(1.2)
 def get(path):
     return subprocess.check_output(['curl', '-s', f'http://127.0.0.1:{port}/{path}']).decode('utf-8')
 try:
-    pages = {'index.html': get('index.php'), 'workflow/index.html': get('workflow/index.php')}
+    pages = {'index.html': get('index.php'), 'workflow/index.html': get('workflow/index.php'), 'normalform/index.html': get('normalform/index.php')}
 finally:
     srv.terminate()
 
 os.makedirs(os.path.join(out, 'workflow'))
+os.makedirs(os.path.join(out, 'normalform'))
 for d in ('assets/css', 'assets/js', 'assets/vendor'):
     shutil.copytree(os.path.join(app, d), os.path.join(out, d))
 shutil.copytree(os.path.join(app, 'workflow/assets'), os.path.join(out, 'workflow/assets'))
+shutil.copytree(os.path.join(app, 'normalform/assets'), os.path.join(out, 'normalform/assets'))
 for f in ('admin.js', 'auth.js', 'classguide.js', 'classtour.js', 'classui.js'):
     p = os.path.join(out, 'assets/js', f)
     if os.path.exists(p): os.remove(p)
@@ -57,11 +59,13 @@ def fix(html, depth):
     # Verwaltung und Server-Links gibt es in der App nicht
     html = re.sub(r'\s*<a class="icon-btn" href="(\.\./)?setup\.php"[^>]*>.*?</a>', '', html, flags=re.S)
     html = html.replace('href="workflow/"', 'href="workflow/index.html"').replace('href="../index.php"', 'href="../index.html"')
+    html = html.replace('href="normalform/"', 'href="normalform/index.html"').replace('href="../normalform/"', 'href="../normalform/index.html"').replace('href="../workflow/"', 'href="../workflow/index.html"')
     html = html.replace('</head>', f'<script src="{up}assets/js/desktop.js"></script>\n</head>', 1)
     html = html.replace('<html lang="de" data-theme="light">', '<html lang="de" data-theme="light" data-desktop="1">', 1)
     return html
 pages['index.html'] = fix(pages['index.html'], 0)
 pages['workflow/index.html'] = fix(pages['workflow/index.html'], 1)
+pages['normalform/index.html'] = fix(pages['normalform/index.html'], 1)
 for name, html in pages.items():
     assert 'unpkg.com' not in html and '.php' not in re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S).replace('index.php', ''), name
     open(os.path.join(out, name), 'w', encoding='utf-8').write(html)

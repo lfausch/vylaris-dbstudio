@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" data-desktop="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalformen – VylarisDB Studio</title>
+<script>
+  window.VYL = {"appName":"VylarisDB Studio","version":"1.6.0"};
+  try { document.documentElement.dataset.theme = localStorage.getItem('vyl.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2310b981%27/%3E%3Cpath d=%27M8 10h16M8 16h16M8 22h16M14 8v16%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/vendor/boxicons/css/boxicons.min.css">
+<script src="../assets/vendor/tailwind/browser.js"></script>
+<link rel="stylesheet" href="../assets/css/app.css?v=1794948898">
+<link rel="stylesheet" href="assets/css/nf.css?v=1797331421">
+<script src="../assets/js/desktop.js"></script>
+</head>
+<body class="nf">
+<div id="boot" class="boot"><div class="boot-card"><span class="auth-logo"><i class="bx bx-layer"></i></span><p>Lade Normalformen …</p></div></div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo nf-logo"><i class="bx bx-layer"></i></span>
+      <span class="brand-name">Normalformen</span>
+    </div>
+
+    <div class="menu-wrap">
+      <button class="dbpick" id="exPick" title="Aufgabe wählen">
+        <i class="bx bx-list-ul"></i><span id="exName">Aufgabe</span><i class="bx bx-chevron-down"></i>
+      </button>
+    </div>
+
+    <nav class="tabs" id="stages">
+      <span class="tab-pill" id="tabPill"></span>
+      <button data-stage="0" class="active"><span class="n"><i class="bx bx-table"></i></span><span class="lbl">Ausgangslage</span></button>
+      <button data-stage="1"><span class="n">1</span><span class="lbl">NF1</span></button>
+      <button data-stage="2"><span class="n">2</span><span class="lbl">NF2</span></button>
+      <button data-stage="3"><span class="n">3</span><span class="lbl">NF3</span></button>
+      <button data-stage="4"><span class="n"><i class="bx bx-check"></i></span><span class="lbl">Ergebnis</span></button>
+    </nav>
+
+    <div class="top-actions">
+      <a class="btn small" href="../index.html" title="Zum Editor"><i class="bx bx-edit"></i><span class="lbl">Editor</span></a>
+      <a class="btn small" href="../workflow/index.html" title="Zum Workflow"><i class="bx bx-git-merge"></i><span class="lbl">Workflow</span></a>
+      <button class="icon-btn" id="btnTheme" title="Design wechseln"><i class="bx bx-moon"></i></button>
+    </div>
+  </header>
+
+  <div class="nf-body">
+    <main class="nf-main" id="nfMain"></main>
+    <aside class="inspector nf-side" id="nfSide"></aside>
+  </div>
+</div>
+
+<div id="mobileNotice" class="mobile-notice" role="alertdialog" aria-labelledby="mnTitle" hidden><div class="mn-card"><span class="mn-ic"><i class="bx bx-desktop"></i></span><h2 id="mnTitle">Nur für Desktop-Geräte</h2><p>Diese Seite ist nicht für Smartphones und kleine Bildschirme gedacht und funktioniert nur auf Desktop-Geräten (Computer oder Notebook mit Maus und grossem Bildschirm).</p><p class="mn-sub">Öffne die Seite bitte auf einem Computer.</p><button type="button" class="mn-skip" id="mnSkip">Trotzdem fortfahren</button></div></div><div id="toasts" class="toasts"></div>
+
+<script src="../assets/js/mobile.js?v=1794925145"></script>
+<script src="assets/js/nf-data.js?v=1797331142"></script>
+<script src="assets/js/nf-core.js?v=1797331142"></script>
+<script src="assets/js/nf.js?v=1797331449"></script>
+</body>
+</html>

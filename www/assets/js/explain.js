@@ -118,6 +118,7 @@ export const EDITOR_HELP = [
   { sel: '#btnTheme', tip: 'Hell oder dunkel', title: 'Design', ex: 'Wechselt zwischen hellem und dunklem Design. Die Wahl wird im Browser gemerkt.' },
   { sel: 'a[href="setup.php"], a[href="admin.php"]', tip: 'Verwaltung (Anmeldung nötig)', title: 'Verwaltung', ex: 'Nur für die Betreuung der Anwendung: Vorlagen bereitstellen, Einstellungen ändern, Updates einspielen. Für die Arbeit im Editor brauchst du das nicht.' },
   { sel: 'a[href="workflow/"]', tip: 'Von der Aufgabe zum Datenbankmodell', title: 'Workflow', ex: 'Der Workflow führt dich Schritt für Schritt von einer Textaufgabe über das **konzeptionelle** und **logische** Modell zur fertigen SQLite-Datenbank. Das Ergebnis kannst du hier im Editor weiterbearbeiten.' },
+  { sel: 'a[href="normalform/"]', tip: 'Normalformen üben', title: 'Normalformen', ex: 'Hier übst du an Beispielaufgaben, eine Tabelle in die **erste**, **zweite** und **dritte Normalform** zu bringen. Du erkennst die Abhängigkeiten, baust die neuen Tabellen und bekommst sofort eine Rückmeldung.' },
   { sel: '#btnAddTable', tip: 'Neue Tabelle anlegen', title: 'Neue Tabelle', ex: 'Legt eine leere Tabelle mit einem Primärschlüssel an. Danach fügst du Spalten hinzu und benennst alles um.' },
   { sel: '#tableSearch', tip: 'Tabellen nach Namen filtern', ex: 'Praktisch bei vielen Tabellen: Die Liste zeigt nur die Treffer.' },
   {

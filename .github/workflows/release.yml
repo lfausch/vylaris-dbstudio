@@ -1,5 +1,5 @@
 # Veröffentlicht eine Version: baut den Installer, legt ein GitHub-Release an und erzeugt die winget-Manifeste.
-# Auslösen:  git tag v1.5.0 && git push origin v1.5.0     (oder «Run workflow» mit Versionsnummer)
+# Auslösen:  git tag v1.6.0 && git push origin v1.6.0     (oder «Run workflow» mit Versionsnummer)
 name: Release
 
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versionsnummer, z. B. 1.5.0'
+        description: 'Versionsnummer, z. B. 1.6.0'
         required: true
 
 permissions:
