@@ -397,6 +397,7 @@
       b.classList.toggle('active', n === S.stage);
       b.classList.toggle('done', n >= 1 && n <= 3 && passed(n) && n !== S.stage);
       b.disabled = n > S.max;
+      b.title = b.disabled ? 'Schliesse zuerst die vorherigen Schritte ab.' : '';
     });
     movePill();
   }

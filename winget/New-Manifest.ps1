@@ -2,7 +2,7 @@
   Erzeugt die drei winget-Manifestdateien (Schema 1.6.0) für VylarisDB Studio.
 
   Aufruf:
-    ./winget/New-Manifest.ps1 -Version 1.7.0 -Url https://github.com/lfausch/vylaris-dbstudio/releases/download/v1.7.0/VylarisDB-Studio-Setup-1.7.0.exe -Sha256 <HASH> -Out winget/out
+    ./winget/New-Manifest.ps1 -Version 1.8.0 -Url https://github.com/lfausch/vylaris-dbstudio/releases/download/v1.8.0/VylarisDB-Studio-Setup-1.8.0.exe -Sha256 <HASH> -Out winget/out
 
   Die Dateien landen in <Out>\manifests\v\Vylaris\VylarisDBStudio\<Version>\ – genau so, wie sie im
   Repository microsoft/winget-pkgs liegen müssen.

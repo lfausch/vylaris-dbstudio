@@ -9,7 +9,7 @@
   Ergebnis:              dist\VylarisDB-Studio-Setup-<Version>.exe   (eine einzelne Datei)
 #>
 param(
-    [string]$Version = '1.7.0'
+    [string]$Version = '1.8.0'
 )
 $ErrorActionPreference = 'Stop'
 $root  = $PSScriptRoot

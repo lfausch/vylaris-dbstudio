@@ -1,0 +1,85 @@
+/* ui.css – gemeinsame Bedienungsschicht für alle Seiten (Editor, Workflow, Normalformen, Verwaltung, Unterricht).
+   Enthält: Bewegungs-Tokens, Fokus, reduzierte Bewegung, Skeleton, Spinner, Zustandsflächen,
+   Dialog, Toast-Ergänzungen und Befehlspalette. Farben kommen aus den Variablen der jeweiligen Seite. */
+:root {
+  --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 320ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --z-overlay: 400; --z-toast: 500;
+}
+
+/* Fokus: nur bei Tastaturbedienung sichtbar, einheitlich auf allen interaktiven Elementen */
+:where(a, button, [role="button"], summary, [tabindex]):focus-visible,
+:where(input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent, #5b5bf0); outline-offset: 2px;
+}
+:where(input, select, textarea):focus-visible { outline-offset: 0; }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link {
+  position: fixed; left: 12px; top: 8px; z-index: calc(var(--z-overlay) + 10); padding: 8px 14px; border-radius: 10px;
+  background: var(--accent, #5b5bf0); color: #fff; font-weight: 600; text-decoration: none; transform: translateY(-160%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+kbd { font: 600 11px/1 var(--mono, ui-monospace, monospace); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border, #e1e4f0); background: var(--surface-2, #f0f2f9); color: var(--text-2, #475069); }
+
+/* Deaktivierte Schaltflächen: eindeutig, mit Erklärung per title */
+:where(button, .btn)[disabled], :where(button, .btn)[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+
+/* Skeleton und Spinner */
+.sk { display: block; border-radius: 8px; min-height: 12px; background: linear-gradient(90deg, var(--surface-2, #f0f2f9) 25%, color-mix(in srgb, var(--border, #e1e4f0) 70%, transparent) 50%, var(--surface-2, #f0f2f9) 75%); background-size: 200% 100%; animation: ui-shimmer 1.4s linear infinite; }
+.sk.line { height: 12px; } .sk.title { height: 20px; width: 40%; } .sk.block { height: 80px; } .sk.circle { border-radius: 50%; }
+@keyframes ui-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.ui-spin { width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; display: inline-block; animation: ui-rot .7s linear infinite; vertical-align: -.15em; }
+@keyframes ui-rot { to { transform: rotate(360deg); } }
+.btn.is-busy { pointer-events: none; opacity: .85; }
+.ui-bar { height: 4px; border-radius: 4px; background: var(--surface-2, #f0f2f9); overflow: hidden; }
+.ui-bar > i { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, var(--accent, #5b5bf0), var(--accent-2, #8b5cf6)); transition: width var(--dur-base) var(--ease-out); }
+.ui-bar.indet > i { width: 35%; animation: ui-indet 1.2s var(--ease-in-out) infinite; }
+@keyframes ui-indet { from { margin-left: -35%; } to { margin-left: 100%; } }
+
+/* Zustandsfläche: leer, Fehler, Hinweis – mit nächster Aktion */
+.ui-state { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 36px 20px; color: var(--text-2, #475069); }
+.ui-state > i { font-size: 38px; color: var(--muted, #7a8199); }
+.ui-state.error > i { color: var(--danger, #e5484d); }
+.ui-state h3 { margin: 0; font-size: 16px; color: var(--text, #1c2033); }
+.ui-state p { margin: 0; max-width: 46ch; }
+.ui-state .acts { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+
+/* Dialog (Bestätigungen und Hinweise, auch auf Seiten ohne eigenes Modal-System) */
+.ui-bg { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: 18px; background: rgba(10, 14, 25, .5); animation: ui-fade var(--dur-base) var(--ease-out); }
+.ui-dlg { width: min(440px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: var(--surface, #fff); color: var(--text, #1c2033); border: 1px solid var(--border, #e1e4f0); border-radius: 16px; box-shadow: var(--shadow, 0 12px 32px -14px rgba(30, 35, 80, .28)); animation: ui-pop var(--dur-slow) var(--ease-out); }
+.ui-dlg header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 0; font-weight: 650; font-size: 15px; }
+.ui-dlg header i { font-size: 22px; color: var(--accent, #5b5bf0); } .ui-dlg.danger header i { color: var(--danger, #e5484d); }
+.ui-dlg .ui-body { padding: 10px 16px 4px; color: var(--text-2, #475069); line-height: 1.5; white-space: pre-line; }
+.ui-dlg footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px 16px; }
+@keyframes ui-fade { from { opacity: 0; } } @keyframes ui-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+/* Toast-Ergänzungen: Schliessen-Knopf und Fortschritt der Anzeigedauer */
+.toast { position: relative; }
+.toast .t-x { margin-left: 6px; border: 0; background: transparent; color: inherit; opacity: .6; padding: 0 2px; line-height: 1; border-radius: 6px; align-self: flex-start; }
+.toast .t-x:hover { opacity: 1; } .toast .t-x i { font-size: 18px; margin: 0; color: inherit !important; }
+.toast .t-act { margin-left: 8px; border: 0; background: transparent; color: #fff; font-weight: 650; text-decoration: underline; padding: 0 2px; border-radius: 6px; }
+.ui-toasts { position: fixed; right: 18px; bottom: 18px; z-index: var(--z-toast); display: grid; gap: 8px; justify-items: end; pointer-events: none; }
+
+/* Befehlspalette */
+.ui-pal-bg { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; background: rgba(10, 14, 25, .45); animation: ui-fade var(--dur-fast) var(--ease-out); }
+.ui-pal { width: min(560px, 100%); background: var(--surface, #fff); color: var(--text, #1c2033); border: 1px solid var(--border, #e1e4f0); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; animation: ui-pop var(--dur-base) var(--ease-out); }
+.ui-pal .in { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border, #e1e4f0); }
+.ui-pal .in i { font-size: 20px; color: var(--muted, #7a8199); }
+.ui-pal input { border: 0; box-shadow: none !important; background: transparent; padding: 4px 0; font-size: 15px; outline: none; }
+.ui-pal ul { list-style: none; margin: 0; padding: 6px; max-height: min(52vh, 380px); overflow: auto; }
+.ui-pal li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+.ui-pal li i { font-size: 19px; color: var(--text-2, #475069); }
+.ui-pal li .sc { margin-left: auto; font-size: 12px; color: var(--muted, #7a8199); }
+.ui-pal li[aria-selected="true"] { background: var(--accent-soft, #eceaff); }
+.ui-pal li mark { background: transparent; color: var(--accent, #5b5bf0); font-weight: 700; }
+.ui-pal .ft { display: flex; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--border, #e1e4f0); font-size: 12px; color: var(--muted, #7a8199); }
+.ui-pal .none { padding: 22px; text-align: center; color: var(--muted, #7a8199); }
+
+/* Reduzierte Bewegung: keine Übergänge und Animationen, Inhalte bleiben unverändert erreichbar */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .sk { animation: none; }
+}

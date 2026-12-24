@@ -1168,6 +1168,15 @@ async function importBytes(bytes, fileName, opts = {}) {
   toast(`„${model.name}“ importiert${note ? ' – ' + note : '.'}`, note ? 'warn' : 'success', note ? 7000 : 3600);
 }
 
+// Import mit Wartezustand am Knopf; ein zweiter Import wird bis zum Ende abgewiesen (kein Doppelstart).
+async function runImport(f) {
+  const btn = $('#btnImport');
+  if (btn?.dataset.busy === '1') { toast('Ein Import läuft bereits.', 'warn'); return; }
+  try {
+    await window.UI.busy(btn, async () => importBytes(new Uint8Array(await f.arrayBuffer()), f.name), { label: 'Importiere …' });
+  } catch (err) { toast('Import fehlgeschlagen: ' + err.message, 'error', 6000); }
+}
+
 function pickImportFile() {
   const fi = $('#fileInput');
   fi.accept = `.${VYL.extension},.vylarisdb,.sql,.sqlite,.db`;
@@ -1395,10 +1404,15 @@ function bindShell() {
     }
   });
 
+  // Befehlspalette: Kürzel-Übersicht (nur Kürzel, die tatsächlich belegt sind)
+  window.UI.commands.push({ label: 'Tastenkürzel anzeigen', icon: 'bx-keyboard', run: () => window.UI.info(
+    'Strg+K: Befehlspalette\nStrg+Z / Strg+Y: Rückgängig / Wiederholen\nEntf: Auswahl im Diagramm löschen\nEsc: Auswahl aufheben, Dialog schliessen\nStrg+Enter: SQL ausführen (Reiter SQL)\nStrg+Leertaste: Vorschläge im SQL-Feld',
+    { title: 'Tastenkürzel' }) });
+
   $('#fileInput').addEventListener('change', async (e) => {
     const f = e.target.files[0];
     if (!f) return;
-    try { await importBytes(new Uint8Array(await f.arrayBuffer()), f.name); } catch (err) { toast('Import fehlgeschlagen: ' + err.message, 'error', 6000); }
+    await runImport(f);
   });
 
   // Drag & Drop einer Datei auf die Seite
@@ -1409,7 +1423,7 @@ function bindShell() {
     const f = e.dataTransfer?.files?.[0];
     if (!f) return;
     e.preventDefault();
-    try { await importBytes(new Uint8Array(await f.arrayBuffer()), f.name); } catch (err) { toast('Import fehlgeschlagen: ' + err.message, 'error', 6000); }
+    await runImport(f);
   });
 
   document.addEventListener('keydown', (e) => {

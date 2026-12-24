@@ -49,7 +49,7 @@ Mehrseitiger Installer mit eigenem Aussehen: Willkommen, Ort, Optionen, Installa
 - Erkennt eine vorhandene Installation und aktualisiert sie. Gespeicherte Daten bleiben erhalten.
 - Trägt die App unter «Apps und Features» ein. Die Deinstallation startet `VylarisDBStudio.exe --uninstall` mit
   eigenem Fenster und fragt, ob die gespeicherten Daten ebenfalls gelöscht werden sollen (Standard: nein).
-- Stille Installation für Rollouts: `VylarisDB-Studio-Setup-1.7.0.exe --silent [--dir=C:\Pfad] [--no-desktop] [--no-startmenu] [--no-filetypes]`.
+- Stille Installation für Rollouts: `VylarisDB-Studio-Setup-1.8.0.exe --silent [--dir=C:\Pfad] [--no-desktop] [--no-startmenu] [--no-filetypes]`.
   Stille Deinstallation: `VylarisDBStudio.exe --uninstall --quiet`.
 
 ## Aufbau
@@ -96,8 +96,8 @@ Der Installer läuft dabei still (`--silent`, pro Benutzer, ohne Administratorre
 ### Neue Version veröffentlichen
 
 ```bash
-git tag v1.7.0
-git push origin v1.7.0
+git tag v1.8.0
+git push origin v1.8.0
 ```
 
 Der Workflow `Release` baut den Installer, legt ein GitHub-Release an und hängt dort `SHA256SUMS.txt` sowie

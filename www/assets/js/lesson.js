@@ -235,11 +235,11 @@ export async function initLesson(host) {
     if (e.target.closest('[data-x]')) { panel.hidden = true; return; }
     if (e.target.closest('[data-fs]')) { document.documentElement.requestFullscreen?.().then(() => { fsEntered = true; render(); }).catch(() => {}); return; }
     if (e.target.closest('[data-open]')) {
-      if (confirm(L.fixed ? 'Deine Arbeitsdatei wird auf die Vorlage zurückgesetzt. Dein bisheriger Stand geht verloren. Fortfahren?' : 'Die Vorlage wird als zusätzliche Kopie geöffnet. Deine bisherige Arbeit bleibt erhalten. Fortfahren?')) { try { await freshCopy(); lessonToast('Vorlage geöffnet.', 'success'); } catch (er) { alert(er.message); } }
+      if (await UI.confirm(L.fixed ? 'Deine Arbeitsdatei wird auf die Vorlage zurückgesetzt. Dein bisheriger Stand geht verloren. Fortfahren?' : 'Die Vorlage wird als zusätzliche Kopie geöffnet. Deine bisherige Arbeit bleibt erhalten. Fortfahren?')) { try { await freshCopy(); lessonToast('Vorlage geöffnet.', 'success'); } catch (er) { UI.toast(er.message, 'error'); } }
       return;
     }
     if (e.target.closest('[data-ref]')) {
-      if (!confirm('Den aktuellen Stand als Referenz für die Kriterien hinterlegen? Bestehende Kriterien werden ersetzt.')) return;
+      if (!await UI.confirm('Den aktuellen Stand als Referenz für die Kriterien hinterlegen? Bestehende Kriterien werden ersetzt.')) return;
       try {
         const { genCriteria } = await import('./guide.js');
         const bytes = await host.exportBytes();
@@ -253,14 +253,14 @@ export async function initLesson(host) {
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || 'Speichern fehlgeschlagen.');
         lessonToast('Referenz und Kriterien gespeichert. Prüfe sie in der Lektion unter «Workflow-Anleitung».', 'success');
-      } catch (er) { alert(er.message); }
+      } catch (er) { UI.toast(er.message, 'error'); }
       return;
     }
     const sb = e.target.closest('[data-submit]');
     if (sb) {
-      if (!confirm(L.exam.on ? 'Die Prüfung jetzt abgeben? Danach ist keine Änderung mehr möglich.' : 'Den aktuellen Stand jetzt abgeben?')) return;
+      if (!await UI.confirm(L.exam.on ? 'Die Prüfung jetzt abgeben? Danach ist keine Änderung mehr möglich.' : 'Den aktuellen Stand jetzt abgeben?')) return;
       sb.disabled = true;
-      try { await submit(false); lessonToast('Abgabe gespeichert.', 'success'); render(); } catch (er) { alert(er.message); sb.disabled = false; }
+      try { await submit(false); lessonToast('Abgabe gespeichert.', 'success'); render(); } catch (er) { UI.toast(er.message, 'error'); sb.disabled = false; }
     }
   });
   btn.addEventListener('click', () => { forceStage = null; panel.hidden = !panel.hidden; if (!panel.hidden) { render(); anim(panel, { opacity: [0, 1], y: [-10, 0] }, { duration: 0.3, ease: EASE }); } });

@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workflow – VylarisDB Studio</title>
 <script>
-  window.VYL = {"appName":"VylarisDB Studio","extension":"vylarisdb","wfExtension":"vylarisworkflow","version":"1.7.0"};
+  window.VYL = {"appName":"VylarisDB Studio","extension":"vylarisdb","wfExtension":"vylarisworkflow","version":"1.8.0"};
   try { document.documentElement.dataset.theme = localStorage.getItem('vyl.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%238b5cf6%27/%3E%3Cpath d=%27M8 9h6v6H8zM18 17h6v6h-6zM14 12h4v8h-4z%27 fill=%27none%27 stroke=%27white%27 stroke-width=%271.8%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/vendor/boxicons/css/boxicons.min.css">
 <script src="../assets/vendor/tailwind/browser.js"></script>
 <link rel="stylesheet" href="../assets/css/app.css?v=1794948898">
+<link rel="stylesheet" href="../assets/css/ui.css?v=1798110241">
 <link rel="stylesheet" href="assets/css/wf.css?v=1794956692">
 <script src="../assets/js/desktop.js"></script>
 </head>
@@ -61,6 +62,7 @@
 <input type="file" id="fileInput" accept=".vylarisworkflow,.vylarisworkflow,.vylariswf,.vylarisdb,.json" hidden>
 
 <script src="../assets/js/mobile.js?v=1794925145"></script>
+<script src="../assets/js/ui.js?v=1798110400"></script>
 <script src="../assets/vendor/motion/motion.js?v=1794910528"></script>
 <script src="../assets/vendor/sqljs/sql-wasm.js?v=1794910528"></script>
 <script type="module" src="assets/js/wf.js?v=1794956692"></script>
